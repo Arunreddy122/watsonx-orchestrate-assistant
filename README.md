@@ -1,4 +1,4 @@
-# orchestrate-assistant
+# watsonx-orchestrate-assistant
 
 A Flask-based employee assistant that combines a plain HTML/CSS/JS chat UI, an intent orchestrator powered by **IBM watsonx.ai** or **Google Gemini** (with automatic keyword/regex fallback), REST APIs, and SQLite persistence.
 
