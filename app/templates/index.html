@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orchestrate Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="chat-panel" aria-label="Chat">
+      <header class="chat-header">
+        <div class="brand">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <h1>Orchestrate Assistant</h1>
+            <p class="subtitle">Leave requests, support tickets &amp; weekly timetable</p>
+          </div>
+        </div>
+        <button id="new-session-btn" type="button" class="btn-ghost">New session</button>
+      </header>
+
+      <section id="chat-messages" class="chat-messages" aria-live="polite">
+        <div class="message assistant">
+          <div class="bubble">Hello! I'm your Orchestrate Assistant. Use a quick action below or type a message to apply for leave, raise or track a ticket, or view your timetable.</div>
+        </div>
+      </section>
+
+      <div id="typing-indicator" class="typing-indicator hidden" aria-label="Assistant is typing">
+        <div class="bubble typing-bubble">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <div class="quick-actions" role="group" aria-label="Quick actions">
+        <button type="button" class="quick-btn" data-prompt="I want to apply for leave">Apply for leave</button>
+        <button type="button" class="quick-btn" data-prompt="Raise a ticket">Raise a ticket</button>
+        <button type="button" class="quick-btn" data-prompt="Show my timetable">My timetable</button>
+      </div>
+
+      <form id="chat-form" class="chat-input-bar" autocomplete="off">
+        <input
+          id="message-input"
+          type="text"
+          placeholder="Type your message..."
+          aria-label="Message"
+          required
+        >
+        <button id="send-btn" type="submit" class="btn-primary">Send</button>
+      </form>
+    </main>
+
+    <aside class="inspector-panel" aria-label="Classification details">
+      <h2>Orchestrator Inspector</h2>
+      <p class="inspector-hint">Latest classification result from <code>POST /chat</code>.</p>
+
+      <div class="inspector-card">
+        <span class="field-label">Detected Intent</span>
+        <div id="intent-value" class="pill pill-muted">—</div>
+      </div>
+
+      <div class="inspector-card">
+        <span class="field-label">Classifier Used</span>
+        <div id="source-value" class="pill pill-muted">—</div>
+      </div>
+
+      <div class="inspector-card">
+        <span class="field-label">Extracted Entities</span>
+        <div id="entities-value" class="entities-list">
+          <span class="empty-state">No entities yet</span>
+        </div>
+      </div>
+
+      <div class="inspector-card session-card">
+        <span class="field-label">Session</span>
+        <div class="session-row">
+          <label for="employee-id-input">Employee ID</label>
+          <input id="employee-id-input" type="number" min="1" value="1">
+        </div>
+        <div class="session-meta">
+          <span>Session ID:</span>
+          <code id="session-id-value">—</code>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
