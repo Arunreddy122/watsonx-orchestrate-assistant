@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Dashboard — Orchestrate Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='agent.css') }}">
+</head>
+<body>
+  <div class="dashboard-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <h1>Agent Dashboard</h1>
+          <p class="subtitle">Monitor user conversations, open tickets &amp; AI-assisted replies</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="refresh-btn" type="button" class="btn-ghost">Refresh</button>
+        <a href="/" class="btn-link">Open Chat UI</a>
+      </div>
+    </header>
+
+    <div class="dashboard-body">
+      <aside class="sidebar" aria-label="Conversations and Open Tickets">
+        <section class="sidebar-section">
+          <div class="section-header">
+            <h2>Conversations</h2>
+            <span id="conv-count" class="count-badge">0</span>
+          </div>
+          <div id="conversations-list" class="item-list">
+            <p class="empty-state">Loading conversations...</p>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="section-header">
+            <h2>Open Tickets</h2>
+            <span id="ticket-count" class="count-badge count-warn">0</span>
+          </div>
+          <div id="tickets-list" class="item-list">
+            <p class="empty-state">Loading tickets...</p>
+          </div>
+        </section>
+      </aside>
+
+      <main class="detail-panel" aria-label="Conversation Messages">
+        <div class="detail-header">
+          <div>
+            <h2 id="selected-session-title">Select a conversation</h2>
+            <p id="selected-session-meta" class="subtitle">Choose a conversation on the left to inspect its messages.</p>
+          </div>
+        </div>
+
+        <div id="messages-container" class="messages-container">
+          <div class="empty-panel">
+            <p>No conversation selected.</p>
+          </div>
+        </div>
+      </main>
+
+      <aside class="assist-panel" aria-label="Agent Assist">
+        <div class="assist-header">
+          <h2>Agent Assist</h2>
+          <button id="regenerate-btn" type="button" class="btn-ghost btn-sm" disabled>Regenerate</button>
+        </div>
+
+        <section class="assist-card">
+          <div class="assist-card-head">
+            <span class="field-label">AI Summary</span>
+            <span id="summary-source-badge" class="pill pill-source-fallback hidden">—</span>
+          </div>
+          <div id="summary-text" class="summary-text">Select a conversation to generate a 2-line summary.</div>
+        </section>
+
+        <section class="assist-card">
+          <div class="assist-card-head">
+            <span class="field-label">Suggested Reply</span>
+            <span id="reply-source-badge" class="pill pill-source-fallback hidden">—</span>
+          </div>
+          <textarea
+            id="reply-textarea"
+            class="reply-textarea"
+            rows="5"
+            placeholder="Select a conversation to get a suggested reply..."
+            disabled
+          ></textarea>
+          <div class="assist-actions">
+            <button id="send-reply-btn" type="button" class="btn-primary" disabled>Send reply</button>
+            <span id="reply-status" class="action-status" role="status"></span>
+          </div>
+        </section>
+
+        <section class="assist-card">
+          <div class="assist-card-head">
+            <span class="field-label">Ticket Status</span>
+            <span id="selected-ticket-badge" class="pill pill-open hidden">—</span>
+          </div>
+          <label for="ticket-select" class="input-label">Ticket</label>
+          <select id="ticket-select" class="control-select">
+            <option value="">Select a ticket...</option>
+          </select>
+
+          <label for="status-select" class="input-label">Status</label>
+          <select id="status-select" class="control-select">
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+
+          <div class="assist-actions">
+            <button id="update-status-btn" type="button" class="btn-secondary" disabled>Update status</button>
+            <span id="ticket-status-msg" class="action-status" role="status"></span>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='agent.js') }}"></script>
+</body>
+</html>

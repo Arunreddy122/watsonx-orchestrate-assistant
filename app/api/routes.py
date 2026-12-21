@@ -11,6 +11,12 @@ def index():
     return render_template("index.html")
 
 
+@api_bp.get("/agent")
+def agent_dashboard():
+    """Serve the agent dashboard UI."""
+    return render_template("agent.html")
+
+
 @api_bp.get("/health")
 def health():
     """Return service health status."""

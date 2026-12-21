@@ -6,6 +6,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request
+from sqlalchemy import inspect, text
 
 from app.models import db
 
@@ -63,10 +64,11 @@ def create_app(config_override: dict | None = None) -> Flask:
 
     db.init_app(app)
 
-    from app.api import api_bp, leave_bp, tickets_bp, timetable_bp
+    from app.api import agent_bp, api_bp, leave_bp, tickets_bp, timetable_bp
     from app.orchestrator.router import chat_bp
 
     app.register_blueprint(api_bp)
+    app.register_blueprint(agent_bp)
     app.register_blueprint(leave_bp)
     app.register_blueprint(tickets_bp)
     app.register_blueprint(timetable_bp)
@@ -76,5 +78,22 @@ def create_app(config_override: dict | None = None) -> Flask:
 
     with app.app_context():
         db.create_all()
+        _ensure_chat_log_session_id()
 
     return app
+
+
+def _ensure_chat_log_session_id() -> None:
+    """Add session_id column to existing chat_logs tables if missing."""
+    inspector = inspect(db.engine)
+    if "chat_logs" not in inspector.get_table_names():
+        return
+    columns = {col["name"] for col in inspector.get_columns("chat_logs")}
+    if "session_id" not in columns:
+        db.session.execute(
+            text(
+                "ALTER TABLE chat_logs "
+                "ADD COLUMN session_id VARCHAR(100) NOT NULL DEFAULT 'default'"
+            )
+        )
+        db.session.commit()

@@ -26,6 +26,7 @@ chat_bp = Blueprint("chat", __name__)
 
 
 def _save_chat_log(
+    session_id: str,
     message: str,
     intent: str,
     entities: dict,
@@ -34,6 +35,7 @@ def _save_chat_log(
 ) -> None:
     try:
         log = ChatLog(
+            session_id=session_id,
             message=message,
             intent=intent,
             entities_json=json.dumps(entities),
@@ -125,7 +127,7 @@ def chat():
                 employee_id=employee_id,
             )
 
-        _save_chat_log(message, intent, entities, reply, source)
+        _save_chat_log(session_id, message, intent, entities, reply, source)
 
         return (
             jsonify(
@@ -148,7 +150,7 @@ def chat():
             "Sorry, something went wrong while processing your request. "
             "Please try again."
         )
-        _save_chat_log(message, intent, entities, fallback_reply, source)
+        _save_chat_log(session_id, message, intent, entities, fallback_reply, source)
         return (
             jsonify(
                 {

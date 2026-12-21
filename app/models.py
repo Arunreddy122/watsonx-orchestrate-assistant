@@ -81,6 +81,13 @@ class ChatLog(db.Model):
     __tablename__ = "chat_logs"
 
     id = db.Column(db.Integer, primary_key=True)
+    session_id = db.Column(
+        db.String(100),
+        nullable=False,
+        default="default",
+        server_default="default",
+        index=True,
+    )
     message = db.Column(db.Text, nullable=False)
     intent = db.Column(db.String(100), nullable=True)
     entities_json = db.Column(db.Text, nullable=True)
@@ -91,4 +98,7 @@ class ChatLog(db.Model):
     )
 
     def __repr__(self) -> str:
-        return f"<ChatLog id={self.id} intent={self.intent!r} source={self.source!r}>"
+        return (
+            f"<ChatLog id={self.id} session_id={self.session_id!r} "
+            f"intent={self.intent!r} source={self.source!r}>"
+        )
